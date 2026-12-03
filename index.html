@@ -203,17 +203,17 @@
         </div>
       </section>
 
-      <!-- 4. ARCADE (PAC-MAN + TAMAGOTCHI + BOLLE) -->
+      <!-- 4. ARCADE (PAC-MAN + TAMAGOTCHI + BOLLE + COOKING MAMA + EXTRA) -->
       <section id="tab-arcade" class="panel">
         <div class="window-header">
           <span class="win-title"> XD RETRO_ARCADE.ROM</span>
-          <span class="win-tag">3 GAMES</span>
+          <span class="win-tag">7 GAMES</span>
         </div>
         <div class="panel-body">
           <div class="arcade-switcher">
-            <button type="button" class="retro-btn pink-accent active-sub" data-game="pacman">PAC-MAN</button>
-            <button type="button" class="retro-btn green-accent" data-game="tama">TAMAGOTCHI</button>
-            <button type="button" class="retro-btn" data-game="bubbles">BOLLE</button>
+            <button type="button" class="retro-btn orange-accent active-sub" data-game="pacman">PAC-MAN</button>
+            <button type="button" class="retro-btn black-accent" data-game="tama">TAMAGOTCHI</button>
+            <button type="button" class="retro-btn black-accent" data-game="extra">GIOCHI EXTRA</button>
           </div>
 
           <!-- Game 1: Custom Pac-Man -->
@@ -246,15 +246,15 @@
             ></iframe>
           </div>
 
-          <!-- Game 3: Bubble wrap infinito -->
-          <div id="game-bubbles" class="game-box">
-            <div class="game-topbar">
-              <span>SCOPPIATE: <strong id="bubbleCount">0</strong></span>
-              <span>TOTALE: <strong id="bubbleTotal">0</strong></span>
-              <button type="button" id="resetBubblesBtn" class="retro-btn green-accent small-btn">NUOVE</button>
-            </div>
-            <div id="bubbleGrid" class="bubble-grid"></div>
-            <p class="helper-text">tocca o trascina il dito sulle bolle. antistress ( •̀ ω •́ )✧</p>
+          <!-- Game 4: Giochi extra (Galaga, Peggle, Block Blaster) -->
+          <div id="game-extra" class="game-box">
+            <iframe
+              id="extraFrame"
+              src="games/index.html"
+              title="giochi extra"
+              loading="lazy"
+              class="tama-iframe"
+            ></iframe>
           </div>
         </div>
       </section>
@@ -270,7 +270,13 @@
             Resta salvato qui sul dispositivo e puoi eliminare qualsiasi nota quando vuoi.
           </p>
 
-          <div class="diary-form">
+          <div id="dyStats" class="dy-stats"></div>
+
+          <div class="diary-form dy-compose">
+            <div class="dy-compose-head">
+              <span id="dyToday" class="dy-today"></span>
+              <button type="button" id="dyPromptBtn" class="dy-chip">✦ spunto</button>
+            </div>
             <div class="mood-row">
               <label for="diaryMood">mood:</label>
               <select id="diaryMood" class="retro-select">
@@ -281,17 +287,27 @@
                 <option value="(￣_￣|||) tired">(￣_￣|||) tired</option>
               </select>
             </div>
-            <textarea id="diaryInput" rows="4" class="retro-textarea" placeholder="scrivi qui quello che ti va..."></textarea>
+            <input type="text" id="diaryTitle" class="retro-select" maxlength="60" placeholder="titolo (facoltativo)" />
+            <textarea id="diaryInput" rows="5" class="retro-textarea dy-paper" placeholder="scrivi qui quello che ti va..."></textarea>
+            <div class="dy-count"><span id="dyCount">0 parole</span><span id="dyDraft"></span></div>
             <div class="diary-actions">
               <button type="button" id="saveDiaryBtn" class="retro-btn green-accent">salva nota</button>
+              <button type="button" id="dyCancelBtn" class="retro-btn" hidden>annulla</button>
               <button type="button" id="exportDiaryBtn" class="retro-btn pink-accent">esporta .txt</button>
             </div>
+          </div>
+
+          <div class="dy-tools">
+            <input type="search" id="dySearch" class="retro-select" placeholder="cerca nel diario..." />
+            <select id="dyMoodFilter" class="retro-select" aria-label="filtra per mood"></select>
+            <button type="button" id="dyFavFilter" class="dy-chip" aria-pressed="false">★ preferite</button>
+            <button type="button" id="dyBlurBtn" class="dy-chip" aria-pressed="false">👁 privacy</button>
           </div>
 
           <div id="diaryEntries" class="diary-entries"></div>
         </div>
       </section>
-
+      
       <!-- 6. BOX (STRUMENTI UTILI PER LEI - SENZA BUONI E SENZA PERLE) -->
       <section id="tab-box" class="panel">
         <div class="window-header">
@@ -495,8 +511,8 @@
   </div>
 
 
-   <script src="app_maro.js"></script>
   <script src="app_maro.js"></script>
+  <script src="daily-meme/bottone.js"></script>
 <script>
   const EMBED_ITALY = "https://www.google.com/maps/d/u/2/embed?mid=1xCEaxyusZXprX3tg1Ce0ZscNLjPbYjk&ehbc=2E312F"; // es. "https://www.google.com/maps/d/embed?mid=..."
   const EMBED_JAPAN = "https://www.google.com/maps/d/u/2/embed?mid=1EXKpzqMBNPKgYwg8gIV52kOlgmQVrnI&ehbc=2E312F"; // es. "https://www.google.com/maps/d/embed?mid=..."
