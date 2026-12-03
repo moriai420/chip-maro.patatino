@@ -189,7 +189,6 @@ const bakaFlash = document.getElementById("bakaFlash");
 
 let bakaTimer = null;
 
-document.body.classList.add("is-locked");
 
 function triggerBaka() {
   if (!bakaFlash) return;

@@ -1,7 +1,7 @@
 {
   "name": "SOFT.SIGNAL // MARO'S",
   "short_name": "MARO'S",
-  "start_url": "index_maro.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1c1c1c",

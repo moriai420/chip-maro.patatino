@@ -17,7 +17,7 @@
 // 5. Incolla chiave e ID qui sotto.
 window.DAILY_MEME_CONFIG = {
   API_KEY: "AIzaSyBZzZR5gcW-2ImhC2epiJI1kDhEI7BMdnA",
-  FOLDER_ID: "1dlx0Bw7742sXrqiZitMpebQ1kWajdD4X?usp=drive_link",
+  FOLDER_ID: "1dlx0Bw7742sXrqiZitMpebQ1kWajdD4X",
   // se true, il meme cambia ogni giorno in ordine; se false e' casuale a ogni apertura
   DAILY: true
 };
