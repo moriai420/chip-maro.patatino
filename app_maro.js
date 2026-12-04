@@ -1030,10 +1030,10 @@ function resetPacGame() {
   pac = { x: 1, y: 1, dir: { x: 1, y: 0 }, nextDir: { x: 1, y: 0 } };
 
   rivals = [
-    { name: "E", x: 7, y: 8, color: "#ff7a00", dir: { x: 0, y: -1 }, released: true, releaseAt: 0, stepMod: 2 },
-    { name: "MANU", x: 8, y: 8, color: "#4a4a4a", dir: { x: 0, y: -1 }, released: false, releaseAt: 16, stepMod: 2 },
-    { name: "ELE", x: 6, y: 8, color: "#ffb066", dir: { x: 0, y: -1 }, released: false, releaseAt: 34, stepMod: 2 },
-    { name: "GAY", x: 9, y: 8, color: "#8c8c8c", dir: { x: 0, y: -1 }, released: false, releaseAt: 52, stepMod: 2 }
+    { name: "MAR", x: 7, y: 8, color: "#ff7a00", dir: { x: 0, y: -1 }, released: true, releaseAt: 0, stepMod: 2 },
+    { name: "CEL", x: 8, y: 8, color: "#4a4a4a", dir: { x: 0, y: -1 }, released: false, releaseAt: 16, stepMod: 2 },
+    { name: "LI", x: 6, y: 8, color: "#ffb066", dir: { x: 0, y: -1 }, released: false, releaseAt: 34, stepMod: 2 },
+    { name: "NO", x: 9, y: 8, color: "#8c8c8c", dir: { x: 0, y: -1 }, released: false, releaseAt: 52, stepMod: 2 }
   ];
 
   pacScore = 0;
@@ -1966,7 +1966,7 @@ const EGG_MESSAGES = {
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const pad = (n) => String(n).padStart(2, "0");
 
-  // ---------- BOX: cambio sezione (TODO / TIMER / LUOGHI / PHOTO) ----------
+  // ---------- BOX: cambio sezione (TODO / TIMER / LUOGHI / SUONERIE) ----------
   const switchBtns = document.querySelectorAll("#boxSwitcher .retro-btn");
   const boxSecs = document.querySelectorAll(".box-sec");
   switchBtns.forEach((b) => b.addEventListener("click", () => {
