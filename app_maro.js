@@ -1759,8 +1759,8 @@ const FORTUNES = [
 "ti amo ++++++++. e questa, per oggi, è la previsione più importante. <3 "
 ];
 const EGG_MESSAGES = {
-  led: "hai trovato il segreto n.1 ✦ nessuno sa che l'hai trovato. tranne me. ti voglio bene.",
-  title: "segreto n.2 ★ sei la mia persona preferita, e questo sito è la prova. ( ˘ ³˘)♥"
+  led: "hai trovato il segreto n.1 ✦ ti amo <3 (indizio per il segretro n2= up baby)",
+  title: "segreto n.2 ★ sei la mia persona preferita, però se continui a bere birra come acqua ti verrà la pancia; vedo già il momento in cui ti dirò 'te l'avevo detto'. p.s. ti amerò lo stesso, credo... ( ˘ ³˘)♥"
 };
 
 (() => {

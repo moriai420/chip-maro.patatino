@@ -1,3 +1,0 @@
-"# morinogenshin" 
-"# genshinmori" 
-"# chip-maro" 
