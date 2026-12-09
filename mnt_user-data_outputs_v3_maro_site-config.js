@@ -32,7 +32,7 @@ window.SITE = {
   dbNames: ["maro_blobs_v1"],
   // "scrivimi" nel read-me: compila almeno uno dei due. whatsapp = numero con prefisso, senza + (es. "393331234567"); telegram = nome utente senza @
   contact: {
-    whatsapp: "",
+    whatsapp: "393519190662",
     telegram: "",
     intro: "vuoi dirmi qualcosa? scegli un messaggio o scrivine uno.",
     presets: ["pensami!", "chiamami quando puoi", "ti voglio bene ♥"]

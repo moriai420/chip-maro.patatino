@@ -25,11 +25,14 @@ window.SITE = {
     ]
   }
 ],
-  // codice d'ingresso del sito: serve solo per "ho dimenticato il PIN" del diario (deve essere uguale a SECRET_CODE in app_francesca.js)
-  unlockCode: "2004",
-  // quali dati finiscono nel backup (devono combaciare con le chiavi usate da app_francesca.js)
-  storagePrefixes: ["maro_", "nfc_"],
+
+  // quali dati finiscono nel backup
+  storagePrefixes: ["maro_", "nfc_", "maro_sites_"],
   dbNames: ["maro_blobs_v1"],
+
+  // codice d'ingresso del sito: serve solo per "ho dimenticato il PIN" del diario (deve essere uguale a SECRET_CODE in app_francesca.js)
+  unlockCode: "1102",
+  
   // "scrivimi" nel read-me: compila almeno uno dei due. whatsapp = numero con prefisso, senza + (es. "393331234567"); telegram = nome utente senza @
   contact: {
     whatsapp: "+39 3519190662",
