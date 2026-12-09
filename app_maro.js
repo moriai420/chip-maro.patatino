@@ -180,7 +180,8 @@ function setupPlus(btnId, panelId, onOpen) {
 // ==========================================
 // CODICE INIZIALE + EFFETTO BAKA (2s)
 // ==========================================
-const SECRET_CODE = "2004"; // Cambia qui il codice segreto
+const SECRET_CODE = (window.SITE && window.SITE.unlockCode) || "0812";
+const UNLOCK_KEY = "francesca_unlocked_session_v1";
 
 const lockScreen = document.getElementById("lockScreen");
 const secretCodeInput = document.getElementById("secretCodeInput");
@@ -189,6 +190,19 @@ const bakaFlash = document.getElementById("bakaFlash");
 
 let bakaTimer = null;
 
+function applyUnlockedState() {
+  document.body.classList.remove("is-locked");
+  if (lockScreen) {
+    lockScreen.classList.add("unlocked");
+    lockScreen.style.display = "none";
+  }
+}
+
+try {
+  if (sessionStorage.getItem(UNLOCK_KEY) === "1") {
+    applyUnlockedState();
+  }
+} catch {}
 
 function triggerBaka() {
   if (!bakaFlash) return;
@@ -205,8 +219,8 @@ function tryUnlock() {
   if (val === SECRET_CODE) {
     clearTimeout(bakaTimer);
     if (bakaFlash) bakaFlash.classList.remove("show");
-    document.body.classList.remove("is-locked");
-    if (lockScreen) lockScreen.classList.add("unlocked");
+    try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch {}
+    applyUnlockedState();
   } else {
     secretCodeInput.value = "";
     secretCodeInput.focus();
@@ -255,6 +269,14 @@ function syncArcadeLayout() {
     tamaBox.classList.contains("active-game")
   );
   document.body.classList.toggle("arcade-expanded", isTamaOpen);
+}
+
+const backToGamesBtn = document.getElementById("backToGamesBtn");
+if (backToGamesBtn) {
+  backToGamesBtn.addEventListener("click", () => {
+    const extraFrame = document.getElementById("extraFrame");
+    if (extraFrame) extraFrame.src = "games/index.html";
+  });
 }
 
 const navExtraGameBtn = document.getElementById("game-extra");
