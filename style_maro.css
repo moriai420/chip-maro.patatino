@@ -195,104 +195,6 @@ h1, h2, h3, .main-title, .section-heading, .win-title, .tab-btn, .mp3-song-title
 }
 
 
-/* Perle della chat */
-.quotes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.quote-card {
-  background: #ffffff;
-  border: 2px solid var(--border-dark);
-  border-left: 4px solid var(--pink);
-  border-radius: 6px;
-  padding: 10px 12px;
-  box-shadow: 2px 2px 0 var(--border-dark);
-}
-
-.quote-text {
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 6px;
-}
-
-.quote-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--ink-soft);
-}
-
-/* Capsula del tempo */
-.capsule-box {
-  background: var(--lcd-bg);
-  color: var(--lcd-text);
-  border: 2px solid var(--border-dark);
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
-  border-radius: 6px;
-  padding: 14px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.capsule-lock {
-  text-align: center;
-}
-
-.capsule-timer {
-  font-family: var(--font-title);
-  font-size: 16px;
-  color: var(--pink-soft);
-  margin: 8px 0;
-}
-
-.capsule-message {
-  background: #fffaf4;
-  color: var(--ink);
-  border: 1px dashed var(--pink);
-  border-radius: 6px;
-  padding: 12px;
-  white-space: pre-line;
-}
-
-/* Moodboard / Vibe del momento */
-.mood-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.mood-tile {
-  background: #ffffff;
-  border: 2px solid var(--border-dark);
-  border-radius: 6px;
-  padding: 10px;
-  box-shadow: 2px 2px 0 var(--border-dark);
-}
-
-.mood-tag {
-  display: inline-block;
-  background: var(--pink);
-  color: #ffffff;
-  font-family: var(--font-title);
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 3px;
-  margin-bottom: 6px;
-}
-
-.mood-title {
-  font-family: var(--font-title);
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-
-.mood-note {
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-
 /* Luoghi del cuore */
 .places-list {
   display: flex;
@@ -1185,14 +1087,68 @@ body.leopard-bg {
 .todo-foot { display: flex; gap: 8px; margin: 10px 0 0; flex-wrap: wrap; }
 .todo-foot .retro-btn { flex: 1; }
 
-/* TIMER */
-.timer-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-.timer-presets .retro-btn.active-sub { outline: 3px solid var(--border-dark); outline-offset: 1px; }
-.pomo-box { text-align: center; margin-bottom: 10px; }
-.pomo-label { font-size: 11px; color: var(--pink-soft); margin-bottom: 4px; }
-.pomo-display { font-family: var(--font-title); font-size: 38px; line-height: 1.1; }
-.pomo-bar { height: 10px; border: 2px solid var(--lcd-text); border-radius: 3px; margin-top: 10px; overflow: hidden; }
-.pomo-bar i { display: block; height: 100%; width: 0; background: var(--pink); transition: width 0.25s linear; }
+/* ==========================================
+   SITES (salva siti)
+   ========================================== */
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sites-grid > .helper-text {
+  grid-column: 1 / -1;
+}
+.site-card {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid var(--border-dark);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--border-dark);
+}
+.site-card:active {
+  transform: translate(1px, 1px);
+}
+.site-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 6px 10px;
+  text-decoration: none;
+  color: var(--ink);
+  text-align: center;
+}
+.site-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 2px solid var(--border-dark);
+  background: #ffeedd;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 20px;
+}
+.site-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.site-name {
+  font-family: var(--font-title);
+  font-size: 11px;
+  font-weight: 700;
+  word-break: break-word;
+  line-height: 1.25;
+}
+.site-del-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 5px;
+}
 
 /* Playlist: elimina brano aggiunto */
 .track-meta { display: flex; align-items: center; gap: 8px; }
@@ -1322,3 +1278,4 @@ body.leopard-bg {
 .rg-dl { display: block; text-align: center; text-decoration: none; }
 .rg-steps { margin: 12px 0 0; padding-left: 20px; font-size: 12px; line-height: 1.6; }
 .rg-steps li { margin-bottom: 4px; }
+
