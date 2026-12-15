@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="it">
   <head>
-    <link rel="icon" type="image/gif" href="assets/foto/icona-sito.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/foto/icon-192.png?v=7" />
+    <link rel="apple-touch-icon-precomposed" href="assets/foto/icon-192.png?v=7" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/foto/icon-192.png?v=7" />
+    <link rel="icon" type="image/png" href="assets/foto/icona-sito.png" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
@@ -17,10 +20,9 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MARO'S" />
     <link rel="manifest" href="manifest_maro.json" />
-    <link rel="apple-touch-icon" href="assets/foto/icon-192.png" />
     <link rel="stylesheet" href="style_maro.css" />
-    <link rel="stylesheet" href="readme/readme_maro.css?v=3" />
-    <link rel="stylesheet" href="extras/extras.css?v=3" />
+    <link rel="stylesheet" href="readme/readme_maro.css?v=7" />
+    <link rel="stylesheet" href="extras/extras.css?v=7" />
   </head>
   <body class="leopard-bg">
     <div id="lockScreen" class="lock-overlay">
@@ -729,9 +731,9 @@
 
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="daily-meme/config.js"></script>
-    <script src="site-config.js?v=6"></script>
-    <script src="extras/extras.js?v=6"></script>
-    <script src="readme/readme.js?v=6"></script>
+    <script src="site-config.js?v=7"></script>
+    <script src="extras/extras.js?v=7"></script>
+    <script src="readme/readme.js?v=7"></script>
     <script src="diario-foto.js"></script>
     <script src="app_maro.js"></script>
     <script src="suonerie_maro.js"></script>
@@ -750,26 +752,5 @@
         frameJapan.src = EMBED_JAPAN;
       }
     </script>
-    <!-- OFFLINE: registra il service worker e dice se è tutto salvato -->
-    <script>
-      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-        navigator.serviceWorker.register("sw_maro.js").catch(() => {});
-        navigator.serviceWorker.ready.then((reg) =>
-          setTimeout(() => {
-            const ch = new MessageChannel();
-            ch.port1.onmessage = (e) => {
-              const box = document.createElement("div");
-              box.textContent = e.data.length ? "offline: mancano " + e.data.join(", ") : "✓ pronto offline";
-              box.style.cssText =
-                "position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9999;padding:8px 10px;background:#3b2f63;color:#fff;border-radius:6px;font:12px monospace;text-align:center;overflow-wrap:anywhere";
-              box.onclick = () => box.remove();
-              document.body.append(box);
-              if (!e.data.length) setTimeout(() => box.remove(), 4000);
-            };
-            reg.active.postMessage("check", [ch.port2]);
-          }, 1500),
-        );
-      }
-    </script>
-  </body>
+</body>
 </html>
