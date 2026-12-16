@@ -644,6 +644,24 @@
   }
 
   function openStylePopup() {
+    // la wishlist è un pannello senza scheda nel menu in alto: lo attivo a mano
+    const wish=document.getElementById("tab-style");
+    if(wish){
+      closePanel();
+      document.querySelectorAll("main.viewport .panel").forEach(x=>x.classList.toggle("active",x===wish));
+      document.querySelectorAll(".tab-nav .tab-btn").forEach(b=>{ b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
+      document.getElementById("box-style")?.classList.add("active");
+      // la finestra va direttamente dentro <main> e viene mostrata anche se il CSS la nasconde
+      const main=document.querySelector("main.viewport");
+      if(main && wish.parentElement!==main) main.appendChild(wish);
+      const forced=[wish,document.getElementById("box-style"),document.getElementById("styleGridView")].filter(Boolean);
+      forced.forEach(n=>{ n.hidden=false; n.style.setProperty("display","block","important"); n.style.setProperty("visibility","visible","important"); n.style.setProperty("opacity","1","important"); });
+      // cambiando scheda torna nascosta
+      document.querySelector(".tab-nav")?.addEventListener("click",()=>forced.forEach(n=>["display","visibility","opacity"].forEach(p=>n.style.removeProperty(p))),{once:true});
+      const ch=document.getElementById("activeChannelName"); if(ch) ch.textContent="ITEMS_WISHLIST.DIR";
+      wish.scrollIntoView({block:"start"});
+      return;
+    }
     const p=document.getElementById("stylePopup");
     if(p){ p.classList.add("open"); p.querySelector("#styleCloseBtn")?.focus(); return; }
     document.getElementById("styleFab")?.click();
