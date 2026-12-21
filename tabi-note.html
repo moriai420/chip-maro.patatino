@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabi Note</title>
+<meta name="claude:search" content="Tabi Note è un planner per un viaggio in Giappone: itinerario giorno per giorno, budget con conversione yen/euro, posti salvati e checklist valigia. Ha temi colorati personalizzabili, in stile quaderno di viaggio.">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#efe9fb;--card:#fff;--ink:#32275a;--acc:#7656c9;--soft:#fff0a8;color-scheme:light}
+:root[data-t=sakura]{--bg:#fde8ef;--ink:#4a2236;--acc:#c23b6e;--soft:#d9f2d0}
+:root[data-t=matcha]{--bg:#e6f0da;--ink:#24361f;--acc:#47752f;--soft:#ffd9c7}
+:root[data-t=notte]{--bg:#171a33;--card:#242848;--ink:#eef0ff;--acc:#8f7cf0;--soft:#3d4272;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Zen Maru Gothic",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{margin:0;font-size:30px}
+input,select,button{font:inherit;color:inherit;border:2px solid var(--ink);border-radius:10px;padding:7px 10px;background:var(--card);min-width:0}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.title{border:0;background:none;padding:0;width:100%;font-size:28px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.grow{flex:1 1 140px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+nav button{padding:8px 2px}
+nav .on,.go{background:var(--acc);color:#fff;font-weight:700}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:12px;margin:12px 0;box-shadow:4px 4px 0 var(--ink)}
+.stamp{width:54px;height:54px;flex:none;border:3px double var(--acc);border-radius:50%;display:grid;place-content:center;color:var(--acc);font-weight:700;font-size:20px;rotate:-9deg}
+.item{display:flex;gap:8px;align-items:center;border-top:1px dashed var(--ink);padding:7px 0}
+.item span{flex:1;overflow-wrap:anywhere}
+.done span{text-decoration:line-through;opacity:.6}
+.x{border:0;background:none;padding:2px 8px}
+.big{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+input[type=color]{width:46px;height:40px;padding:2px}
+progress{width:100%;accent-color:var(--acc)}
+body{background-image:radial-gradient(circle at 50% 100%,transparent 9px,color-mix(in srgb,var(--acc) 14%,transparent) 10px 11px,transparent 12px);background-size:28px 14px}
+.hero{position:relative;height:190px;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:linear-gradient(var(--soft),var(--card));box-shadow:5px 5px 0 var(--ink)}
+.sun{position:absolute;right:34px;top:18px;width:74px;height:74px;border-radius:50%;background:#ef6b73}
+.fuji{position:absolute;bottom:0;right:-20px;width:300px;height:125px;background:linear-gradient(#fff 0 30%,var(--acc) 30%);clip-path:polygon(0 100%,40% 4%,60% 4%,100% 100%)}
+.hero .title{position:absolute;left:16px;top:14px;width:calc(100% - 140px);color:var(--ink)}
+.count{position:absolute;left:14px;bottom:14px;background:var(--card);border:2px solid var(--ink);border-radius:30px;padding:6px 14px;font-weight:700}
+.petal{position:absolute;width:12px;height:9px;background:#f5a6c4;border-radius:80% 10% 80% 10%}
+nav button{border-radius:16px;line-height:1.3;box-shadow:0 3px 0 var(--ink)}nav i{display:block;font-style:normal;font-size:22px}
+.card{position:relative;margin-top:22px}
+.card::before{content:"";position:absolute;top:-10px;left:calc(50% - 38px);width:76px;height:18px;rotate:-3deg;background:repeating-linear-gradient(45deg,var(--soft) 0 7px,color-mix(in srgb,var(--acc) 45%,var(--card)) 7px 14px);opacity:.9}
+.place img,.ph{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;border:2px solid var(--ink)}
+.ph{height:80px;background:var(--soft);font-size:36px;display:grid;place-content:center}
+.place h3{margin:8px 0 0;font-size:20px;overflow-wrap:anywhere}
+.btn{display:inline-block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:10px;padding:5px 10px}
+.place.done{opacity:.65}
+</style>
+</head>
+<body>
+<main>
+<p><a class="btn" href="index.html">← torna al sito</a></p>
+<header class="hero"><div class="sun"></div><div class="fuji"></div><i class="petal" style="left:46%;top:70px;rotate:30deg"></i><i class="petal" style="left:58%;top:40px"></i><i class="petal" style="left:36%;top:104px;rotate:-40deg"></i><input id="title" class="title" aria-label="Nome del viaggio"><div class="count" id="count"></div></header>
+<div class="row">
+<select id="theme" aria-label="Tema"><option value="lilla">Lilla e limone</option><option value="sakura">Sakura</option><option value="matcha">Matcha</option><option value="notte">Notte a Tokyo</option></select>
+<label>Il tuo colore <input type="color" id="color"></label>
+</div>
+<nav id="nav"></nav>
+<div id="view"></div>
+</main>
+<script>
+const KEY="tabi_note_v1";
+const base={title:"旅 Tabi Note",theme:"lilla",color:"",tab:0,start:"",rate:173,budget:2000,days:[{city:"Tokyo",items:[]}],costs:[],places:[],bag:["Passaporto","Carta di credito e contanti","eSIM o pocket Wi-Fi","Adattatore presa (tipo A)","Power bank","Scarpe comode","Calzini senza buchi","Medicine personali","Assicurazione di viaggio","Spazio libero per i souvenir"].map(t=>({t,d:false}))};
+let S=base;
+try{S={...base,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{}
+const $=s=>document.querySelector(s);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{$("#view").prepend(el("p",{className:"big"},"Non riesco a salvare su questo browser."))}};
+function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n}
+const up=()=>{save();draw()};
+const eur=n=>n.toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+const yen=n=>"¥"+Math.round(n).toLocaleString("it-IT");
+const del=(list,i,what)=>el("button",{className:"x",ariaLabel:"Elimina "+what,onclick:()=>{list.splice(i,1);up()}},"✕");
+const inp=(ph,p={})=>el("input",{placeholder:ph,ariaLabel:ph,className:"grow",...p});
+function adder(fields,add){
+  const go=()=>{if(!fields[0].value.trim())return;add(fields.map(f=>f.value.trim()));up()};
+  fields.forEach(f=>f.onkeydown=e=>{if(e.key==="Enter")go()});
+  return el("div",{className:"row"},...fields,el("button",{className:"go",onclick:go},"Aggiungi"));
+}
+const select=(...o)=>el("select",{ariaLabel:o[0]},...o.map(x=>el("option",{},x)));
+function check(list,i,label){
+  const o=list[i];
+  return el("div",{className:"item"+(o.d?" done":"")},el("input",{type:"checkbox",checked:o.d,ariaLabel:label,onchange:()=>{o.d=!o.d;up()}}),el("span",{},label),del(list,i,label));
+}
+const icons={"Da vedere":"⛩️","Da mangiare":"🍜","Shopping":"🛍️","Anime e giochi":"🎮"};
+const pages=[
+["Giorni",v=>{
+  v.append(el("label",{className:"row"},"Si parte il",el("input",{type:"date",value:S.start,onchange:e=>{S.start=e.target.value;up()}})));
+  S.days.forEach((day,n)=>{
+    let date="Giorno "+(n+1);
+    if(S.start){const d=new Date(S.start+"T12:00");d.setDate(d.getDate()+n);date=d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}
+    const c=el("section",{className:"card"},el("div",{className:"row"},el("div",{className:"stamp"},String(n+1)),el("div",{className:"grow"},el("div",{},date),inp("Città",{value:day.city,onchange:e=>{day.city=e.target.value;save()}})),
+      el("button",{className:"x",ariaLabel:"Elimina giorno "+(n+1),onclick:e=>{if(day.items.length&&e.target.textContent==="✕"){e.target.textContent="Elimino?";return}S.days.splice(n,1);up()}},"✕")));
+    day.items.forEach((a,i)=>c.append(el("div",{className:"item"},el("b",{},a.h||"•"),el("span",{},a.t),del(day.items,i,a.t))));
+    c.append(adder([inp("Cosa fai?"),el("input",{type:"time",ariaLabel:"Ora"})],([t,h])=>{day.items.push({t,h});day.items.sort((a,b)=>(a.h||"99").localeCompare(b.h||"99"))}));
+    v.append(c);
+  });
+  v.append(el("button",{className:"go",onclick:()=>{S.days.push({city:S.days.at(-1)?.city||"",items:[]});up()}},"Aggiungi un giorno"));
+}],
+["Budget",v=>{
+  const tot=S.costs.reduce((s,c)=>s+c.e,0),left=S.budget-tot;
+  const num=(label,key)=>el("label",{className:"row"},label,el("input",{type:"number",min:"0",step:"any",value:S[key],onchange:e=>{S[key]=Number(e.target.value)||base[key];up()}}));
+  const a=inp("Importo in ¥",{type:"number",min:"0"}),b=inp("Importo in €",{type:"number",min:"0"});
+  a.oninput=()=>b.value=a.value?(a.value/S.rate).toFixed(2):"";
+  b.oninput=()=>a.value=b.value?Math.round(b.value*S.rate):"";
+  v.append(el("section",{className:"card"},el("b",{},"Convertitore"),el("div",{className:"row"},a,b),num("1 € = ¥","rate"),el("small",{},"Cambio indicativo del 18 dicembre 2026: aggiornalo prima di partire.")),
+  el("section",{className:"card"},num("Budget totale €","budget"),el("div",{className:"big"},(left<0?"Sei oltre di "+eur(-left):"Ti restano "+eur(left)+", circa "+yen(left*S.rate))),el("progress",{max:S.budget,value:Math.min(tot,S.budget),ariaLabel:"Budget speso"}),
+    ...S.costs.map((c,i)=>el("div",{className:"item"},el("span",{},c.t+" ("+c.cat+")"),el("b",{},eur(c.e)),del(S.costs,i,c.t))),
+    adder([inp("Spesa"),inp("Importo",{type:"number",min:"0"}),select("€","¥"),select("Volo","Alloggio","Trasporti","Cibo","Shopping","Attività")],([t,n,cur,cat])=>{const x=Number(n)||0;S.costs.push({t,cat,e:cur==="¥"?x/S.rate:x})})));
+}],
+["Posti",v=>{
+  const name=inp("Nome del posto"),zone=inp("Zona o città"),link=inp("Link (sito, Instagram, Maps)",{type:"url"}),cat=select(...Object.keys(icons));
+  const file=el("input",{type:"file",accept:"image/*",className:"grow",ariaLabel:"Foto"});
+  const add=async()=>{
+    if(!name.value.trim()){name.focus();return}
+    let url=link.value.trim();if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
+    let img="";
+    if(file.files[0])try{const m=await createImageBitmap(file.files[0]),k=Math.min(1,600/m.width),c=el("canvas",{width:m.width*k,height:m.height*k});c.getContext("2d").drawImage(m,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.75)}catch{}
+    S.places.unshift({t:name.value.trim(),z:zone.value.trim(),cat:cat.value,url,img,d:false});up();
+  };
+  v.append(el("section",{className:"card"},el("b",{},"Nuovo posto"),el("div",{className:"row"},name,zone),el("div",{className:"row"},link),el("div",{className:"row"},cat,file),el("button",{className:"go",onclick:add},"Salva il posto")));
+  S.places.forEach((p,i)=>{
+    const a=(href,text)=>el("a",{className:"btn",href,target:"_blank",rel:"noopener"},text);
+    let site="";try{if(p.url)site=new URL(p.url).hostname.replace("www.","")}catch{}
+    v.append(el("article",{className:"card place"+(p.d?" done":"")},
+      p.img?el("img",{src:p.img,alt:p.t}):el("div",{className:"ph"},icons[p.cat]||"📍"),
+      el("h3",{},p.t),el("div",{},[p.cat,p.z].filter(Boolean).join(", ")),
+      el("div",{className:"row"},...(site?[a(p.url,"🔗 "+site)]:[]),a("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.t+" "+p.z+" Japan"),"🗺️ Mappa"),
+      el("button",{onclick:()=>{p.d=!p.d;up()}},p.d?"✓ Visitato":"Segna visitato"),del(S.places,i,p.t))));
+  });
+  if(!S.places.length)v.append(el("p",{},"Salva il primo posto: comparirà qui sotto."));
+}],
+["Valigia",v=>{
+  const n=S.bag.filter(x=>x.d).length;
+  v.append(el("section",{className:"card"},el("div",{className:"big"},n+" cose su "+S.bag.length+" in valigia"),...S.bag.map((x,i)=>check(S.bag,i,x.t)),adder([inp("Cosa manca?")],([t])=>S.bag.push({t,d:false}))));
+}]];
+function draw(){
+  const r=document.documentElement;
+  r.dataset.t=S.theme;
+  S.color?r.style.setProperty("--acc",S.color):r.style.removeProperty("--acc");
+  $("#theme").value=S.theme;$("#title").value=S.title;
+  $("#color").value=S.color||getComputedStyle(r).getPropertyValue("--acc").trim();
+  $("#nav").replaceChildren(...pages.map(([name],i)=>el("button",{className:i===S.tab?"on":"",onclick:()=>{S.tab=i;up()}},el("i",{ariaHidden:"true"},["🌸","💴","📍","🧳"][i]),name)));
+  const days=S.start?Math.ceil((new Date(S.start+"T00:00")-new Date())/864e5):null;
+  $("#count").textContent=days===null?"Scegli la data di partenza":days>0?(days===1?"Manca 1 giorno ✈️":"Mancano "+days+" giorni ✈️"):"Buon viaggio! 🌸";
+  $("#view").replaceChildren();
+  pages[S.tab][1]($("#view"));
+}
+$("#theme").onchange=e=>{S.theme=e.target.value;S.color="";up()};
+$("#color").onchange=e=>{S.color=e.target.value;up()};
+$("#title").onchange=e=>{S.title=e.target.value;save()};
+draw();
+</script>
+</body>
+</html>
