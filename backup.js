@@ -85,7 +85,7 @@
       msg("importo...");
       const data = JSON.parse(await file.text());
       for (const s of data.idb || []) await writeStore(s);
-      Object.entries(data.ls || data.data || data).forEach(([k, v]) => { if (typeof v === "string") localStorage.setItem(k, v); });
+      Object.entries(data.ls || data).forEach(([k, v]) => { if (typeof v === "string") localStorage.setItem(k, v); });
       msg("importato ✓ ricarico...");
       setTimeout(() => location.reload(), 900);
     } catch (err) {
@@ -96,7 +96,6 @@
 
   // intercetta i bottoni prima del vecchio backup, che così non parte
   window.addEventListener("click", (e) => {
-    if (e.target.closest?.("#importBackupBtn")) { e.stopImmediatePropagation(); document.getElementById("importBackupFile")?.click(); return; }
     if (!e.target.closest?.("#exportBackupBtn")) return;
     e.stopImmediatePropagation();
     exportAll();
